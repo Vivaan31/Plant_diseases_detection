@@ -31,7 +31,7 @@ CropVeda is an AI-powered web application designed to help farmers and agricultu
 - FastAPI
 
 ### Database
-- MySQL
+- Mongodb
 
 ### Machine Learning
 - TensorFlow / Keras
