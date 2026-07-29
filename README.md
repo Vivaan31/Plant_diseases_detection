@@ -1,85 +1,105 @@
-# 🌱 CropVeda - AI Powered Plant Disease Detection System
+# CropVeda 🌿 - Plant Disease Detection System
 
-## Overview
-CropVeda is an AI-powered web application designed to help farmers and agriculture enthusiasts detect plant diseases using image classification. Users can upload images of plant leaves, receive disease predictions, and view treatment recommendations. The system also provides an admin portal for verifying predictions and managing disease records.
+CropVeda is a comprehensive Plant Disease Detection System that helps users identify and manage plant diseases. Originally built with PHP and MySQL, this project has been modernized and migrated to a powerful FastAPI (Python) backend and a responsive React frontend, backed by MongoDB.
 
----
+## 🚀 Features
 
-## Features
+- **User Authentication**: Secure JWT-based registration and login system with Role-Based Access Control (Admin/User).
+- **Disease Detection**: Submit plant images for disease detection and analysis.
+- **Admin Verification**: Administrators can review, approve, or reject user-submitted disease detections with comments.
+- **Plant Library & Gallery**: Browse a comprehensive library of plants, diseases, and a gallery of user submissions.
+- **Feedback & Weather Tips**: Users can provide feedback and view localized weather tips for crop management.
+- **Admin Dashboard**: Full CRUD management for Plants, Diseases, and Users. Includes aggregate reports and site settings (e.g., maintenance mode).
 
-- User Registration & Login
-- AI-based Plant Disease Detection
-- Image Upload & Prediction
-- Disease Information & Recommendations
-- Admin Dashboard
-- Prediction Verification System
-- Feedback Management
-- Secure Authentication
-- Responsive UI
+## 🛠️ Tech Stack
 
----
+**Backend:**
+- **Framework**: FastAPI (Python)
+- **Database**: MongoDB (via `motor` and `pymongo`)
+- **Authentication**: JWT, bcrypt (`passlib`, `python-jose`)
+- **Machine Learning**: Scikit-Learn, XGBoost, OpenCV, Pillow (for image processing/ML tasks)
 
-## Tech Stack
+**Frontend:**
+- **Framework**: React 18
+- **Build Tool**: Vite
+- **Routing**: React Router DOM
+- **HTTP Client**: Axios
+- **Styling**: Vanilla CSS
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-
-### Backend
-- Python
-- FastAPI
-
-### Database
-- Mongodb
-
-### Machine Learning
-- TensorFlow / Keras
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-Frontend
-Backend
-AI Model
-Database
-Admin Panel
+crop-veda-python/
+│
+├── backend/                  # FastAPI Application
+│   ├── app/                  # Application core (routers, models, DB setup)
+│   ├── ml/                   # Machine learning models and scripts
+│   ├── uploads/              # Uploaded user images
+│   ├── requirements.txt      # Python dependencies
+│   └── load_test.py / test_api.py # Testing scripts
+│
+├── frontend/                 # React Frontend
+│   ├── src/                  # React components, pages, api, context
+│   ├── public/               # Static assets
+│   ├── index.html            # Main HTML file
+│   ├── package.json          # Node dependencies
+│   └── vite.config.js        # Vite configuration
+│
+├── migrate_data.py           # Migration script (MySQL to MongoDB)
+└── CHANGELOG.md              # Details of the PHP to Python migration
 ```
 
----
+## ⚙️ Setup and Installation
 
-## Installation
+### Prerequisites
+- Python 3.9+
+- Node.js 18+
+- MongoDB (Running locally or via Atlas)
 
-1. Clone the repository
-2. Install Python dependencies
+### 1. Backend Setup
 
-```
-pip install -r requirements.txt
-```
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Create and activate a virtual environment (optional but recommended):
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Set up environment variables (if required, check for a `.env` file in the `backend` directory).
+5. Start the FastAPI server:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+   *The backend will run at `http://127.0.0.1:8000`. You can view the interactive API documentation at `http://127.0.0.1:8000/docs`.*
 
-3. Configure the database
+### 2. Frontend Setup
 
-4. Add your `.env` configuration
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   *The frontend will run at `http://localhost:5173`.*
 
-5. Start the backend server
+## 🔄 Data Migration
 
-```
-uvicorn app.main:app --reload
-```
-
----
-
-## Future Improvements
-
-- Mobile Application
-- Multi-language Support
-- Real-time Camera Detection
-- Cloud Deployment
-
----
-
-## Author
-
-Vivaan Shah
+If you are migrating from the old PHP+MySQL version:
+1. Ensure your MySQL database is running and accessible.
+2. Run the migration script located in the root directory:
+   ```bash
+   python migrate_data.py
+   ```
+   *This script safely merges plant tables and transfers users, diseases, and detections to MongoDB while maintaining password hash compatibility (no forced password resets).*
